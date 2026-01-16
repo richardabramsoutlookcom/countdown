@@ -220,6 +220,9 @@ function startFullGame() {
     // Disable new round buttons during game mode
     disableNewRoundButtons();
 
+    // Set up round completion callback
+    onRoundComplete = nextRound;
+
     // Update round indicator and switch to first round
     updateRoundIndicator();
     showCurrentRound();
@@ -267,6 +270,20 @@ function addScore(points) {
  */
 function endGame() {
     isGameMode = false;
+
+    // Clear round completion callback
+    onRoundComplete = null;
+
+    // Re-enable new round buttons
+    enableNewRoundButtons();
+
+    // Show tabs and start button again
+    if (roundTabs) roundTabs.style.display = 'flex';
+    if (startGameButton) startGameButton.style.display = 'block';
+
+    // Hide game mode indicators
+    if (roundIndicator) roundIndicator.classList.remove('visible');
+    if (gameScoreDisplay) gameScoreDisplay.classList.remove('visible');
 
     // Check and save high score
     const isNewHighScore = saveHighScore(gameScore);
@@ -373,6 +390,9 @@ function loadHighScores() {
  */
 function resetToFreePlay() {
     isGameMode = false;
+
+    // Clear round completion callback
+    onRoundComplete = null;
 
     // Show tabs, hide game mode indicators
     if (roundTabs) roundTabs.style.display = 'flex';
