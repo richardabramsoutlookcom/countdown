@@ -15,6 +15,7 @@
         <nav class="round-tabs">
             <button id="letters-tab" class="tab-btn active" type="button">Letters Round</button>
             <button id="numbers-tab" class="tab-btn" type="button">Numbers Round</button>
+            <button id="conundrum-tab" class="tab-btn" type="button">Conundrum</button>
         </nav>
 
         <main class="game-board">
@@ -86,6 +87,40 @@
 
                 <div class="controls">
                     <button id="numbers-new-round-btn" type="button">New Round</button>
+                </div>
+            </section>
+
+            <!-- Conundrum Round Section -->
+            <section id="conundrum-round" class="round-section">
+                <div class="conundrum-tiles-row">
+                    <div class="conundrum-tile" data-index="0"></div>
+                    <div class="conundrum-tile" data-index="1"></div>
+                    <div class="conundrum-tile" data-index="2"></div>
+                    <div class="conundrum-tile" data-index="3"></div>
+                    <div class="conundrum-tile" data-index="4"></div>
+                    <div class="conundrum-tile" data-index="5"></div>
+                    <div class="conundrum-tile" data-index="6"></div>
+                    <div class="conundrum-tile" data-index="7"></div>
+                    <div class="conundrum-tile" data-index="8"></div>
+                </div>
+
+                <div class="timer-display">
+                    <span id="conundrum-timer">30</span>
+                </div>
+
+                <div class="buzz-in-area">
+                    <button id="buzz-btn" type="button">BUZZ IN</button>
+                </div>
+
+                <div class="conundrum-entry" id="conundrum-entry">
+                    <input type="text" id="conundrum-input" placeholder="Type the answer..." maxlength="9" autocomplete="off">
+                    <button id="conundrum-submit-btn" type="button">Submit</button>
+                </div>
+
+                <div class="result-display" id="conundrum-result-display"></div>
+
+                <div class="controls">
+                    <button id="conundrum-new-round-btn" type="button">New Conundrum</button>
                 </div>
             </section>
         </main>

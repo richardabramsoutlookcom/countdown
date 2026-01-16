@@ -561,3 +561,172 @@ body {
     transform: translateY(0);
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
 }
+
+/* Conundrum Round Styles */
+
+/* Conundrum tiles row */
+.conundrum-tiles-row {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+
+/* Conundrum tile styling (same size as letter tiles) */
+.conundrum-tile {
+    width: 70px;
+    height: 70px;
+    background-color: #ffffff;
+    border-radius: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #1a1a6e;
+    box-shadow:
+        0 4px 6px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    text-transform: uppercase;
+}
+
+.conundrum-tile.filled {
+    animation: tile-flip 0.3s ease;
+}
+
+/* Conundrum timer */
+#conundrum-timer {
+    font-size: 5rem;
+    font-weight: bold;
+    color: #ffffff;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Buzz-in area */
+.buzz-in-area {
+    display: flex;
+    justify-content: center;
+    margin-top: 1rem;
+}
+
+/* Buzz button - large, prominent, red */
+#buzz-btn {
+    font-size: 1.75rem;
+    font-weight: bold;
+    padding: 1.25rem 3rem;
+    background-color: #d32f2f;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.3);
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+#buzz-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.35);
+    background-color: #c62828;
+}
+
+#buzz-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
+}
+
+#buzz-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Conundrum entry area (hidden initially) */
+.conundrum-entry {
+    display: none;
+    gap: 1rem;
+    justify-content: center;
+    align-items: center;
+    margin-top: 1rem;
+}
+
+.conundrum-entry.visible {
+    display: flex;
+}
+
+#conundrum-input {
+    font-size: 1.5rem;
+    font-weight: bold;
+    padding: 0.75rem 1rem;
+    width: 200px;
+    text-align: center;
+    text-transform: uppercase;
+    border: 2px solid #ffffff;
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #1a1a6e;
+    outline: none;
+}
+
+#conundrum-input:focus {
+    border-color: #f1c40f;
+    box-shadow: 0 0 10px rgba(241, 196, 15, 0.5);
+}
+
+#conundrum-input:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#conundrum-submit-btn {
+    font-size: 1.25rem;
+    font-weight: bold;
+    padding: 0.75rem 1.5rem;
+    background-color: #27ae60;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+#conundrum-submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.25);
+}
+
+#conundrum-submit-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+#conundrum-submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Conundrum new round button */
+#conundrum-new-round-btn {
+    font-size: 1.25rem;
+    font-weight: bold;
+    padding: 0.75rem 2rem;
+    background-color: #ffffff;
+    color: #1a1a6e;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+#conundrum-new-round-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.25);
+}
+
+#conundrum-new-round-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
