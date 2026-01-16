@@ -122,6 +122,11 @@ function stopTimer() {
         timerIntervalId = null;
     }
 
+    // Cancel any existing audio stop timeout before scheduling a new one
+    if (audioStopTimeoutId) {
+        clearTimeout(audioStopTimeoutId);
+    }
+
     // Delay audio stop by 1 second to let the final note play
     audioStopTimeoutId = setTimeout(function() {
         countdownAudio.pause();
