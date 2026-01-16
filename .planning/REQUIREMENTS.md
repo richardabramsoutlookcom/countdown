@@ -9,9 +9,9 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Game Structure
 
-- [ ] **GAME-01**: Player plays full game with 3 letters rounds, 3 numbers rounds, and 1 conundrum
-- [ ] **GAME-02**: Score accumulates across all rounds
-- [ ] **GAME-03**: High scores persist between sessions via localStorage
+- [x] **GAME-01**: Player plays full game with 3 letters rounds, 3 numbers rounds, and 1 conundrum
+- [x] **GAME-02**: Score accumulates across all rounds
+- [x] **GAME-03**: High scores persist between sessions via localStorage
 
 ### Letters Round
 
@@ -32,10 +32,10 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Conundrum
 
-- [ ] **CNDM-01**: 9-letter anagram presented to player
-- [ ] **CNDM-02**: Buzz-in mechanic — clicking stops the clock
-- [ ] **CNDM-03**: Answer validated via dictionary lookup
-- [ ] **CNDM-04**: 10 points awarded for correct answer
+- [x] **CNDM-01**: 9-letter anagram presented to player
+- [x] **CNDM-02**: Buzz-in mechanic — clicking stops the clock
+- [x] **CNDM-03**: Answer validated via dictionary lookup
+- [x] **CNDM-04**: 10 points awarded for correct answer
 
 ### Presentation
 
@@ -80,13 +80,13 @@ Which phases cover which requirements. Updated by create-roadmap.
 | NUMB-04 | Phase 3 | Complete |
 | NUMB-05 | Phase 3 | Complete |
 | NUMB-06 | Phase 3 | Complete |
-| CNDM-01 | Phase 4 | Pending |
-| CNDM-02 | Phase 4 | Pending |
-| CNDM-03 | Phase 4 | Pending |
-| CNDM-04 | Phase 4 | Pending |
-| GAME-01 | Phase 4 | Pending |
-| GAME-02 | Phase 4 | Pending |
-| GAME-03 | Phase 4 | Pending |
+| CNDM-01 | Phase 4 | Complete |
+| CNDM-02 | Phase 4 | Complete |
+| CNDM-03 | Phase 4 | Complete |
+| CNDM-04 | Phase 4 | Complete |
+| GAME-01 | Phase 4 | Complete |
+| GAME-02 | Phase 4 | Complete |
+| GAME-03 | Phase 4 | Complete |
 
 **Coverage:**
 - v1 requirements: 20 total
@@ -95,4 +95,4 @@ Which phases cover which requirements. Updated by create-roadmap.
 
 ---
 *Requirements defined: 2026-01-16*
-*Last updated: 2026-01-16 after Phase 3 completion*
+*Last updated: 2026-01-16 after Phase 4 completion*
