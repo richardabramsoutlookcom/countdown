@@ -13,28 +13,41 @@
         </header>
 
         <main class="game-board">
+            <div class="selection-controls">
+                <button id="vowel-btn" type="button">Vowel</button>
+                <button id="consonant-btn" type="button">Consonant</button>
+            </div>
+
             <div class="tiles-row">
-                <div class="tile"></div>
-                <div class="tile"></div>
-                <div class="tile"></div>
-                <div class="tile"></div>
-                <div class="tile"></div>
-                <div class="tile"></div>
-                <div class="tile"></div>
-                <div class="tile"></div>
-                <div class="tile"></div>
+                <div class="tile" data-index="0"></div>
+                <div class="tile" data-index="1"></div>
+                <div class="tile" data-index="2"></div>
+                <div class="tile" data-index="3"></div>
+                <div class="tile" data-index="4"></div>
+                <div class="tile" data-index="5"></div>
+                <div class="tile" data-index="6"></div>
+                <div class="tile" data-index="7"></div>
+                <div class="tile" data-index="8"></div>
             </div>
 
             <div class="timer-display">
                 <span id="timer">30</span>
             </div>
 
+            <div class="word-entry" id="word-entry">
+                <input type="text" id="word-input" placeholder="Type your word..." maxlength="9" autocomplete="off">
+                <button id="submit-btn" type="button">Submit</button>
+            </div>
+
+            <div class="result-display" id="result-display"></div>
+
             <div class="controls">
-                <button id="start-btn" type="button">Start Timer</button>
+                <button id="new-round-btn" type="button">New Round</button>
             </div>
         </main>
     </div>
 
+    <script src="letters.js" defer></script>
     <script src="game.js" defer></script>
 </body>
 </html>
