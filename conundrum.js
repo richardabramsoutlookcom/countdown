@@ -75,7 +75,6 @@ function scrambleWord(word) {
 function displayConundrum() {
     // Query tiles fresh each time to ensure we have them
     const tiles = document.querySelectorAll('.conundrum-tile');
-    console.log('displayConundrum called, tiles found:', tiles.length, 'scrambledWord:', scrambledWord);
     const letters = scrambledWord.split('');
     tiles.forEach(function(tile, index) {
         if (index < letters.length) {
@@ -92,7 +91,6 @@ function displayConundrum() {
  * Initialize a new conundrum round
  */
 function initConundrum() {
-    console.log('initConundrum called');
     // Reset state
     hasBuzzedIn = false;
     conundrumRoundComplete = false;
@@ -322,10 +320,8 @@ if (conundrumNewRoundButton) {
 
 // Listen for conundrum tab click directly
 const conundrumTabBtn = document.getElementById('conundrum-tab');
-console.log('conundrum.js loaded, tab button found:', !!conundrumTabBtn);
 if (conundrumTabBtn) {
     conundrumTabBtn.addEventListener('click', function() {
-        console.log('Conundrum tab clicked');
         // Small delay to let the section become visible first
         setTimeout(initConundrum, 50);
     });
