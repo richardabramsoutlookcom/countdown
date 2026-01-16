@@ -15,11 +15,11 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Letters Round
 
-- [ ] **LETR-01**: Player selects vowels or consonants to build 9-letter selection
-- [ ] **LETR-02**: 30-second timer plays with Countdown clock music
-- [ ] **LETR-03**: Player types longest word they can form from the letters
-- [ ] **LETR-04**: Word validated via web dictionary API
-- [ ] **LETR-05**: Scoring: 1 point per letter, 18 points for 9-letter word
+- [x] **LETR-01**: Player selects vowels or consonants to build 9-letter selection
+- [x] **LETR-02**: 30-second timer plays with Countdown clock music
+- [x] **LETR-03**: Player types longest word they can form from the letters
+- [x] **LETR-04**: Word validated via web dictionary API
+- [x] **LETR-05**: Scoring: 1 point per letter, 18 points for 9-letter word
 
 ### Numbers Round
 
@@ -69,11 +69,11 @@ Which phases cover which requirements. Updated by create-roadmap.
 |-------------|-------|--------|
 | PRES-01 | Phase 1 | Complete |
 | PRES-02 | Phase 1 | Complete |
-| LETR-01 | Phase 2 | Pending |
-| LETR-02 | Phase 2 | Pending |
-| LETR-03 | Phase 2 | Pending |
-| LETR-04 | Phase 2 | Pending |
-| LETR-05 | Phase 2 | Pending |
+| LETR-01 | Phase 2 | Complete |
+| LETR-02 | Phase 2 | Complete |
+| LETR-03 | Phase 2 | Complete |
+| LETR-04 | Phase 2 | Complete |
+| LETR-05 | Phase 2 | Complete |
 | NUMB-01 | Phase 3 | Pending |
 | NUMB-02 | Phase 3 | Pending |
 | NUMB-03 | Phase 3 | Pending |

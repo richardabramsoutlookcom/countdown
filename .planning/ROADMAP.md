@@ -7,7 +7,7 @@ Build a solo Countdown practice game with authentic TV-show experience. Start wi
 ## Phases
 
 - [x] **Phase 1: Foundation & Presentation** — Project setup, timer, TV-show styling, music
-- [ ] **Phase 2: Letters Round** — Letter selection, word validation, scoring
+- [x] **Phase 2: Letters Round** — Letter selection, word validation, scoring
 - [ ] **Phase 3: Numbers Round** — Number selection, target, solution display
 - [ ] **Phase 4: Conundrum & Full Game** — Anagram, buzz-in, game flow, high scores
 
@@ -37,7 +37,7 @@ Build a solo Countdown practice game with authentic TV-show experience. Start wi
   4. Word is validated via dictionary API and score displays
 **Research**: Likely (external API)
 **Research topics**: Dictionary API for British English word validation
-**Plans**: TBD
+**Plans**: 1 plan (complete)
 
 ### Phase 3: Numbers Round
 **Goal**: Complete playable numbers round
@@ -69,7 +69,7 @@ Build a solo Countdown practice game with authentic TV-show experience. Start wi
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Foundation & Presentation | 1/1 | Complete | 2026-01-16 |
-| 2. Letters Round | 0/TBD | Not started | - |
+| 2. Letters Round | 1/1 | Complete | 2026-01-16 |
 | 3. Numbers Round | 0/TBD | Not started | - |
 | 4. Conundrum & Full Game | 0/TBD | Not started | - |
 
