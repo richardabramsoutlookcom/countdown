@@ -315,3 +315,6 @@ if (conundrumNewRoundButton) {
         initConundrum();
     });
 }
+
+// Expose initConundrum globally for game.js tab switching
+window.initConundrum = initConundrum;
