@@ -23,12 +23,12 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Numbers Round
 
-- [ ] **NUMB-01**: Player chooses mix of large (25, 50, 75, 100) and small (1-10) numbers
-- [ ] **NUMB-02**: 6 numbers selected with random 3-digit target generated
-- [ ] **NUMB-03**: 30-second timer plays with Countdown clock music
-- [ ] **NUMB-04**: Player enters their achieved number (honour system)
-- [ ] **NUMB-05**: Solution displayed after round ends
-- [ ] **NUMB-06**: Points awarded based on closeness to target
+- [x] **NUMB-01**: Player chooses mix of large (25, 50, 75, 100) and small (1-10) numbers
+- [x] **NUMB-02**: 6 numbers selected with random 3-digit target generated
+- [x] **NUMB-03**: 30-second timer plays with Countdown clock music
+- [x] **NUMB-04**: Player enters their achieved number (honour system)
+- [x] **NUMB-05**: Solution displayed after round ends
+- [x] **NUMB-06**: Points awarded based on closeness to target
 
 ### Conundrum
 
@@ -74,12 +74,12 @@ Which phases cover which requirements. Updated by create-roadmap.
 | LETR-03 | Phase 2 | Complete |
 | LETR-04 | Phase 2 | Complete |
 | LETR-05 | Phase 2 | Complete |
-| NUMB-01 | Phase 3 | Pending |
-| NUMB-02 | Phase 3 | Pending |
-| NUMB-03 | Phase 3 | Pending |
-| NUMB-04 | Phase 3 | Pending |
-| NUMB-05 | Phase 3 | Pending |
-| NUMB-06 | Phase 3 | Pending |
+| NUMB-01 | Phase 3 | Complete |
+| NUMB-02 | Phase 3 | Complete |
+| NUMB-03 | Phase 3 | Complete |
+| NUMB-04 | Phase 3 | Complete |
+| NUMB-05 | Phase 3 | Complete |
+| NUMB-06 | Phase 3 | Complete |
 | CNDM-01 | Phase 4 | Pending |
 | CNDM-02 | Phase 4 | Pending |
 | CNDM-03 | Phase 4 | Pending |
@@ -95,4 +95,4 @@ Which phases cover which requirements. Updated by create-roadmap.
 
 ---
 *Requirements defined: 2026-01-16*
-*Last updated: 2026-01-16 after Phase 1 completion*
+*Last updated: 2026-01-16 after Phase 3 completion*
