@@ -110,6 +110,16 @@ function checkSelectionComplete() {
         // Show word entry
         showWordEntry();
 
+        // Set the timer callback for letters round
+        if (typeof onTimerEnd !== 'undefined') {
+            onTimerEnd = handleTimerEnd;
+        }
+
+        // Set current round to letters for timer display
+        if (typeof currentRound !== 'undefined') {
+            currentRound = 'letters';
+        }
+
         // Start the timer (function from game.js)
         if (typeof resetTimer === 'function') {
             resetTimer();
@@ -351,11 +361,6 @@ wordInput.addEventListener('keydown', function(event) {
         submitWord();
     }
 });
-
-// Set up timer end callback
-if (typeof onTimerEnd !== 'undefined') {
-    onTimerEnd = handleTimerEnd;
-}
 
 // Initialize
 resetRound();

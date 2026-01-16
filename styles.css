@@ -286,6 +286,258 @@ body {
     }
 }
 
+/* Round tabs navigation */
+.round-tabs {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+.tab-btn {
+    font-size: 1.1rem;
+    font-weight: bold;
+    padding: 0.75rem 1.5rem;
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.tab-btn:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+.tab-btn.active {
+    background-color: #ffffff;
+    color: #1a1a6e;
+    border-color: #ffffff;
+}
+
+/* Round sections */
+.round-section {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+}
+
+.round-section.active {
+    display: flex;
+}
+
+/* Numbers round - Large/Small buttons */
+#large-btn {
+    background-color: #e74c3c;
+    color: #ffffff;
+}
+
+#small-btn {
+    background-color: #9b59b6;
+    color: #ffffff;
+}
+
+#large-btn,
+#small-btn {
+    font-size: 1.25rem;
+    font-weight: bold;
+    padding: 0.75rem 2rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+#large-btn:hover,
+#small-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.25);
+}
+
+#large-btn:active,
+#small-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+#large-btn:disabled,
+#small-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Number tiles (6 tiles, slightly larger for 3-digit numbers) */
+.number-tiles-row {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+
+.number-tile {
+    width: 80px;
+    height: 70px;
+    background-color: #ffffff;
+    border-radius: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.75rem;
+    font-weight: bold;
+    color: #1a1a6e;
+    box-shadow:
+        0 4px 6px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.number-tile.filled {
+    animation: tile-flip 0.3s ease;
+}
+
+/* Target display */
+.target-display {
+    display: none;
+    font-size: 4rem;
+    font-weight: bold;
+    color: #ffffff;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 3px solid #ffffff;
+    border-radius: 8px;
+    padding: 0.5rem 2rem;
+    margin-bottom: 1rem;
+}
+
+.target-display.visible {
+    display: block;
+}
+
+/* Number entry area */
+.number-entry {
+    display: none;
+    gap: 1rem;
+    justify-content: center;
+    align-items: center;
+    margin-top: 1rem;
+}
+
+.number-entry.visible {
+    display: flex;
+}
+
+#number-input {
+    font-size: 1.5rem;
+    font-weight: bold;
+    padding: 0.75rem 1rem;
+    width: 150px;
+    text-align: center;
+    border: 2px solid #ffffff;
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #1a1a6e;
+    outline: none;
+    -moz-appearance: textfield;
+}
+
+#number-input::-webkit-outer-spin-button,
+#number-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+#number-input:focus {
+    border-color: #f1c40f;
+    box-shadow: 0 0 10px rgba(241, 196, 15, 0.5);
+}
+
+#number-input:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#number-submit-btn {
+    font-size: 1.25rem;
+    font-weight: bold;
+    padding: 0.75rem 1.5rem;
+    background-color: #27ae60;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+#number-submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.25);
+}
+
+#number-submit-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+#number-submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Solution display */
+.solution-display {
+    display: none;
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: #3498db;
+    text-align: left;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 2px solid #3498db;
+    border-radius: 4px;
+    padding: 1rem 1.5rem;
+    white-space: pre-line;
+    margin-top: 1rem;
+}
+
+.solution-display.visible {
+    display: block;
+}
+
+/* Numbers timer */
+#numbers-timer {
+    font-size: 5rem;
+    font-weight: bold;
+    color: #ffffff;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Numbers new round button */
+#numbers-new-round-btn {
+    font-size: 1.25rem;
+    font-weight: bold;
+    padding: 0.75rem 2rem;
+    background-color: #ffffff;
+    color: #1a1a6e;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+#numbers-new-round-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.25);
+}
+
+#numbers-new-round-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
 /* New Round button */
 #new-round-btn {
     font-size: 1.25rem;

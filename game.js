@@ -1,4 +1,7 @@
-// Countdown Game - Timer and Audio functionality
+// Countdown Game - Timer, Audio, and Round Management
+
+// Current round type ('letters' or 'numbers')
+let currentRound = 'letters';
 
 // Timer state
 let secondsRemaining = 30;
@@ -7,9 +10,16 @@ let isRunning = false;
 
 // DOM elements
 const timerDisplay = document.getElementById('timer');
+const numbersTimerDisplay = document.getElementById('numbers-timer');
 const startButton = document.getElementById('start-btn');
 
-// Timer end callback (set by letters.js)
+// Round tabs and sections
+const lettersTab = document.getElementById('letters-tab');
+const numbersTab = document.getElementById('numbers-tab');
+const lettersRound = document.getElementById('letters-round');
+const numbersRound = document.getElementById('numbers-round');
+
+// Timer end callback (set by letters.js or numbers.js depending on current round)
 let onTimerEnd = null;
 
 // Audio setup
@@ -41,7 +51,7 @@ function startTimer() {
     // Start the countdown interval
     timerIntervalId = setInterval(function() {
         secondsRemaining--;
-        timerDisplay.textContent = secondsRemaining;
+        updateTimerDisplay();
 
         if (secondsRemaining <= 0) {
             stopTimer();
@@ -51,6 +61,18 @@ function startTimer() {
             }
         }
     }, 1000);
+}
+
+/**
+ * Update the appropriate timer display based on current round
+ */
+function updateTimerDisplay() {
+    if (currentRound === 'letters' && timerDisplay) {
+        timerDisplay.textContent = secondsRemaining;
+    }
+    if (currentRound === 'numbers' && numbersTimerDisplay) {
+        numbersTimerDisplay.textContent = secondsRemaining;
+    }
 }
 
 /**
@@ -77,7 +99,33 @@ function stopTimer() {
 function resetTimer() {
     stopTimer();
     secondsRemaining = 30;
-    timerDisplay.textContent = secondsRemaining;
+    updateTimerDisplay();
+    // Also update both displays to show 30
+    if (timerDisplay) timerDisplay.textContent = 30;
+    if (numbersTimerDisplay) numbersTimerDisplay.textContent = 30;
+}
+
+/**
+ * Switch to a different round
+ */
+function switchRound(roundType) {
+    // Stop any running timer
+    stopTimer();
+    resetTimer();
+
+    currentRound = roundType;
+
+    // Update tabs
+    if (lettersTab && numbersTab) {
+        lettersTab.classList.toggle('active', roundType === 'letters');
+        numbersTab.classList.toggle('active', roundType === 'numbers');
+    }
+
+    // Update sections
+    if (lettersRound && numbersRound) {
+        lettersRound.classList.toggle('active', roundType === 'letters');
+        numbersRound.classList.toggle('active', roundType === 'numbers');
+    }
 }
 
 // Event listeners
@@ -92,4 +140,17 @@ if (startButton) {
     });
     // Hide start button since timer auto-starts in letters round
     startButton.style.display = 'none';
+}
+
+// Tab switching
+if (lettersTab) {
+    lettersTab.addEventListener('click', function() {
+        switchRound('letters');
+    });
+}
+
+if (numbersTab) {
+    numbersTab.addEventListener('click', function() {
+        switchRound('numbers');
+    });
 }
