@@ -256,6 +256,7 @@ body {
     min-height: 2rem;
     padding: 0.5rem 1rem;
     margin-top: 1rem;
+    white-space: pre-line;
 }
 
 .result-display.success {
@@ -418,6 +419,7 @@ body {
 /* Number entry area */
 .number-entry {
     display: none;
+    flex-direction: column;
     gap: 1rem;
     justify-content: center;
     align-items: center;
@@ -426,6 +428,37 @@ body {
 
 .number-entry.visible {
     display: flex;
+}
+
+/* Workings textarea */
+#workings-input {
+    font-size: 1.1rem;
+    font-family: monospace;
+    padding: 0.75rem 1rem;
+    width: 300px;
+    border: 2px solid #ffffff;
+    border-radius: 4px;
+    background-color: rgba(255, 255, 255, 0.9);
+    color: #1a1a6e;
+    outline: none;
+    resize: vertical;
+}
+
+#workings-input:focus {
+    border-color: #f1c40f;
+    box-shadow: 0 0 10px rgba(241, 196, 15, 0.5);
+}
+
+#workings-input:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Submit row for number input and button */
+.number-submit-row {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
 }
 
 #number-input {

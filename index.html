@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Countdown</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
     <div class="game-container">
@@ -82,8 +82,11 @@
                 </div>
 
                 <div class="number-entry" id="number-entry">
-                    <input type="number" id="number-input" placeholder="Your number..." autocomplete="off">
-                    <button id="number-submit-btn" type="button">Submit</button>
+                    <textarea id="workings-input" placeholder="Show your workings... e.g.&#10;100 + 25 = 125&#10;125 * 4 = 500" rows="4" autocomplete="off"></textarea>
+                    <div class="number-submit-row">
+                        <input type="number" id="number-input" placeholder="Final answer..." autocomplete="off">
+                        <button id="number-submit-btn" type="button">Submit</button>
+                    </div>
                 </div>
 
                 <div class="result-display" id="number-result-display"></div>
@@ -147,7 +150,7 @@
 
     <script src="game.js?v=5" defer></script>
     <script src="letters.js?v=2" defer></script>
-    <script src="numbers.js?v=2" defer></script>
+    <script src="numbers.js?v=3" defer></script>
     <script src="conundrum.js?v=4" defer></script>
 </body>
 </html>

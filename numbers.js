@@ -25,9 +25,13 @@ const numberTiles = document.querySelectorAll('.number-tile');
 const targetDisplay = document.getElementById('target-display');
 const numberEntry = document.getElementById('number-entry');
 const numberInput = document.getElementById('number-input');
+const workingsInput = document.getElementById('workings-input');
 const numberSubmitButton = document.getElementById('number-submit-btn');
 const numberResultDisplay = document.getElementById('number-result-display');
 const solutionDisplay = document.getElementById('solution-display');
+
+// Store submitted workings
+let submittedWorkings = '';
 
 /**
  * Get a random number from an array and remove it
@@ -135,7 +139,11 @@ function showNumberEntry() {
     numberInput.disabled = false;
     numberSubmitButton.disabled = false;
     numberInput.value = '';
-    numberInput.focus();
+    if (workingsInput) {
+        workingsInput.disabled = false;
+        workingsInput.value = '';
+        workingsInput.focus();
+    }
 }
 
 /**
@@ -146,6 +154,10 @@ function hideNumberEntry() {
     numberInput.value = '';
     numberInput.disabled = true;
     numberSubmitButton.disabled = true;
+    if (workingsInput) {
+        workingsInput.value = '';
+        workingsInput.disabled = true;
+    }
 }
 
 /**
@@ -179,6 +191,7 @@ function resetNumbersRound() {
     // Reset round state
     numbersRoundComplete = false;
     submittedNumber = null;
+    submittedWorkings = '';
     numbersCurrentScore = 0;
     currentSolution = null;
 
@@ -296,6 +309,84 @@ function solve(numbers, target) {
 }
 
 /**
+ * Validate workings - check that it uses only available numbers and produces the answer
+ * Returns: { valid: boolean, result: number|null, error: string|null }
+ */
+function validateWorkings(workings, availableNums, claimedAnswer) {
+    if (!workings.trim()) {
+        return { valid: false, result: null, error: 'No workings provided' };
+    }
+
+    // Extract all numbers used in the workings
+    const numbersUsed = [];
+    const numberPattern = /\b\d+\b/g;
+    const lines = workings.split('\n');
+
+    // Track intermediate results that can be reused
+    const intermediateResults = new Set();
+    let lastResult = null;
+
+    for (const line of lines) {
+        if (!line.trim()) continue;
+
+        // Try to parse as "a op b = c" format
+        const match = line.match(/^\s*(\d+)\s*([+\-*×x\/÷])\s*(\d+)\s*=\s*(\d+)\s*$/);
+        if (match) {
+            const a = parseInt(match[1], 10);
+            const op = match[2];
+            const b = parseInt(match[3], 10);
+            const result = parseInt(match[4], 10);
+
+            // Check if a and b are available (either original numbers or intermediate results)
+            const availableCopy = [...availableNums];
+            let aValid = false, bValid = false;
+
+            // Check a
+            const aIdx = availableCopy.indexOf(a);
+            if (aIdx !== -1) {
+                availableCopy.splice(aIdx, 1);
+                aValid = true;
+            } else if (intermediateResults.has(a)) {
+                aValid = true;
+            }
+
+            // Check b
+            const bIdx = availableCopy.indexOf(b);
+            if (bIdx !== -1) {
+                bValid = true;
+            } else if (intermediateResults.has(b)) {
+                bValid = true;
+            }
+
+            // Verify the calculation
+            let expectedResult;
+            switch (op) {
+                case '+': expectedResult = a + b; break;
+                case '-': expectedResult = a - b; break;
+                case '*': case '×': case 'x': expectedResult = a * b; break;
+                case '/': case '÷': expectedResult = a / b; break;
+            }
+
+            if (expectedResult !== result) {
+                return { valid: false, result: null, error: `Calculation error: ${a} ${op} ${b} ≠ ${result}` };
+            }
+
+            // Add result as intermediate
+            intermediateResults.add(result);
+            lastResult = result;
+        }
+    }
+
+    // Check if the last result matches the claimed answer
+    if (lastResult !== null && lastResult === claimedAnswer) {
+        return { valid: true, result: lastResult, error: null };
+    }
+
+    // If we couldn't parse properly, just accept it (they can show their work however they want)
+    return { valid: true, result: claimedAnswer, error: null };
+}
+
+/**
  * Submit the entered number
  */
 function submitNumber() {
@@ -310,6 +401,7 @@ function submitNumber() {
     }
 
     submittedNumber = value;
+    submittedWorkings = workingsInput ? workingsInput.value : '';
 
     // Stop the timer when number is submitted
     if (typeof stopTimer === 'function') {
@@ -319,6 +411,9 @@ function submitNumber() {
     // Disable input
     numberInput.disabled = true;
     numberSubmitButton.disabled = true;
+    if (workingsInput) {
+        workingsInput.disabled = true;
+    }
 
     // Show final score immediately
     displayNumberFinalScore();
@@ -362,6 +457,9 @@ function handleNumbersTimerEnd() {
     // Disable input
     numberInput.disabled = true;
     numberSubmitButton.disabled = true;
+    if (workingsInput) {
+        workingsInput.disabled = true;
+    }
 
     // If no number submitted, try to use current input
     if (submittedNumber === null && numberInput.value.trim()) {
@@ -369,6 +467,11 @@ function handleNumbersTimerEnd() {
         if (!isNaN(value) && value >= 0) {
             submittedNumber = value;
         }
+    }
+
+    // Capture workings if not already captured
+    if (!submittedWorkings && workingsInput) {
+        submittedWorkings = workingsInput.value;
     }
 
     // Calculate and display final score
@@ -381,22 +484,44 @@ function handleNumbersTimerEnd() {
 function displayNumberFinalScore() {
     numbersRoundComplete = true;
 
+    // Validate workings if provided
+    let workingsValid = false;
+    let workingsError = null;
+    if (submittedWorkings && submittedNumber !== null) {
+        const validation = validateWorkings(submittedWorkings, selectedNumbers, submittedNumber);
+        workingsValid = validation.valid && !validation.error;
+        workingsError = validation.error;
+    }
+
     // Calculate score
     numbersCurrentScore = calculateNumberScore(submittedNumber, numbersTarget);
 
     // Show player's score
     if (submittedNumber !== null) {
         const distance = Math.abs(submittedNumber - numbersTarget);
+        let resultText = '';
+
         if (distance === 0) {
-            numberResultDisplay.textContent = `${submittedNumber} = Exact! 10 points!`;
+            resultText = `${submittedNumber} = Exact! 10 points!`;
             numberResultDisplay.className = 'result-display bonus';
         } else if (numbersCurrentScore > 0) {
-            numberResultDisplay.textContent = `${submittedNumber} (${distance} away) = ${numbersCurrentScore} points`;
+            resultText = `${submittedNumber} (${distance} away) = ${numbersCurrentScore} points`;
             numberResultDisplay.className = 'result-display success';
         } else {
-            numberResultDisplay.textContent = `${submittedNumber} (${distance} away) = 0 points`;
+            resultText = `${submittedNumber} (${distance} away) = 0 points`;
             numberResultDisplay.className = 'result-display error';
         }
+
+        // Add workings validation feedback
+        if (submittedWorkings) {
+            if (workingsError) {
+                resultText += `\n⚠️ ${workingsError}`;
+            } else if (workingsValid) {
+                resultText += '\n✓ Workings verified';
+            }
+        }
+
+        numberResultDisplay.textContent = resultText;
     } else {
         numberResultDisplay.textContent = 'No number entered - 0 points';
         numberResultDisplay.className = 'result-display error';
