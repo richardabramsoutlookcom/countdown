@@ -67,13 +67,32 @@ Which phases cover which requirements. Updated by create-roadmap.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| — | — | — |
+| PRES-01 | Phase 1 | Pending |
+| PRES-02 | Phase 1 | Pending |
+| LETR-01 | Phase 2 | Pending |
+| LETR-02 | Phase 2 | Pending |
+| LETR-03 | Phase 2 | Pending |
+| LETR-04 | Phase 2 | Pending |
+| LETR-05 | Phase 2 | Pending |
+| NUMB-01 | Phase 3 | Pending |
+| NUMB-02 | Phase 3 | Pending |
+| NUMB-03 | Phase 3 | Pending |
+| NUMB-04 | Phase 3 | Pending |
+| NUMB-05 | Phase 3 | Pending |
+| NUMB-06 | Phase 3 | Pending |
+| CNDM-01 | Phase 4 | Pending |
+| CNDM-02 | Phase 4 | Pending |
+| CNDM-03 | Phase 4 | Pending |
+| CNDM-04 | Phase 4 | Pending |
+| GAME-01 | Phase 4 | Pending |
+| GAME-02 | Phase 4 | Pending |
+| GAME-03 | Phase 4 | Pending |
 
 **Coverage:**
-- v1 requirements: 18 total
-- Mapped to phases: 0
-- Unmapped: 18 ⚠️
+- v1 requirements: 20 total
+- Mapped to phases: 20
+- Unmapped: 0 ✓
 
 ---
 *Requirements defined: 2026-01-16*
-*Last updated: 2026-01-16 after initial definition*
+*Last updated: 2026-01-16 after roadmap creation*
