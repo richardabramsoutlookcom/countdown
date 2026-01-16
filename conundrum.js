@@ -316,22 +316,14 @@ if (conundrumNewRoundButton) {
     });
 }
 
-// Watch for conundrum tab becoming active and auto-initialize
-const conundrumSection = document.getElementById('conundrum-round');
-if (conundrumSection) {
-    const observer = new MutationObserver(function(mutations) {
-        mutations.forEach(function(mutation) {
-            if (mutation.attributeName === 'class') {
-                const isActive = conundrumSection.classList.contains('active');
-                // Initialize when section becomes active and tiles are empty
-                if (isActive && conundrumTiles[0] && !conundrumTiles[0].textContent) {
-                    initConundrum();
-                }
-            }
-        });
+// Listen for conundrum tab click directly
+const conundrumTabBtn = document.getElementById('conundrum-tab');
+if (conundrumTabBtn) {
+    conundrumTabBtn.addEventListener('click', function() {
+        // Small delay to let the section become visible first
+        setTimeout(initConundrum, 50);
     });
-    observer.observe(conundrumSection, { attributes: true });
 }
 
-// Expose initConundrum globally for game.js tab switching
+// Expose initConundrum globally
 window.initConundrum = initConundrum;
