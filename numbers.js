@@ -399,6 +399,17 @@ function displayNumberFinalScore() {
     // Solve and display solution
     currentSolution = solve([...selectedNumbers], numbersTarget);
     displaySolution();
+
+    // Report score to game mode if active
+    if (typeof isGameMode !== 'undefined' && isGameMode) {
+        if (typeof addScore === 'function') {
+            addScore(numbersCurrentScore);
+        }
+        // Signal round completion
+        if (typeof onRoundComplete === 'function') {
+            onRoundComplete();
+        }
+    }
 }
 
 /**

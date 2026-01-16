@@ -215,6 +215,9 @@ async function submitConundrumAnswer() {
 
         // Reveal the word on tiles
         revealAnswer();
+
+        // Report score to game mode if active
+        reportConundrumScore(10);
     } else {
         conundrumRoundComplete = true;
         conundrumResultDisplay.textContent = `Incorrect. The word was: ${currentWord}`;
@@ -222,6 +225,9 @@ async function submitConundrumAnswer() {
 
         // Reveal the correct word
         revealAnswer();
+
+        // Report 0 points
+        reportConundrumScore(0);
     }
 }
 
@@ -262,6 +268,24 @@ function handleConundrumTimerEnd() {
 
     // Reveal the correct word
     revealAnswer();
+
+    // Report 0 points for timeout
+    reportConundrumScore(0);
+}
+
+/**
+ * Report conundrum score to game mode
+ */
+function reportConundrumScore(points) {
+    if (typeof isGameMode !== 'undefined' && isGameMode) {
+        if (typeof addScore === 'function') {
+            addScore(points);
+        }
+        // Signal round completion
+        if (typeof onRoundComplete === 'function') {
+            onRoundComplete();
+        }
+    }
 }
 
 // Event listeners

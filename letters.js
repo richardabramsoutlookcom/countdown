@@ -346,6 +346,17 @@ function displayFinalScore(word) {
         resultDisplay.textContent = 'No valid word - 0 points';
         resultDisplay.className = 'result-display error';
     }
+
+    // Report score to game mode if active
+    if (typeof isGameMode !== 'undefined' && isGameMode) {
+        if (typeof addScore === 'function') {
+            addScore(currentRoundScore);
+        }
+        // Signal round completion
+        if (typeof onRoundComplete === 'function') {
+            onRoundComplete();
+        }
+    }
 }
 
 // Event listeners
