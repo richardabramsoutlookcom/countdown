@@ -1,6 +1,6 @@
 // Countdown Game - Timer, Audio, and Round Management
 
-// Current round type ('letters' or 'numbers')
+// Current round type ('letters', 'numbers', or 'conundrum')
 let currentRound = 'letters';
 
 // Timer state
@@ -11,13 +11,16 @@ let isRunning = false;
 // DOM elements
 const timerDisplay = document.getElementById('timer');
 const numbersTimerDisplay = document.getElementById('numbers-timer');
+const conundrumTimerDisplay = document.getElementById('conundrum-timer');
 const startButton = document.getElementById('start-btn');
 
 // Round tabs and sections
 const lettersTab = document.getElementById('letters-tab');
 const numbersTab = document.getElementById('numbers-tab');
+const conundrumTab = document.getElementById('conundrum-tab');
 const lettersRound = document.getElementById('letters-round');
 const numbersRound = document.getElementById('numbers-round');
+const conundrumRound = document.getElementById('conundrum-round');
 
 // Timer end callback (set by letters.js or numbers.js depending on current round)
 let onTimerEnd = null;
@@ -73,6 +76,9 @@ function updateTimerDisplay() {
     if (currentRound === 'numbers' && numbersTimerDisplay) {
         numbersTimerDisplay.textContent = secondsRemaining;
     }
+    if (currentRound === 'conundrum' && conundrumTimerDisplay) {
+        conundrumTimerDisplay.textContent = secondsRemaining;
+    }
 }
 
 /**
@@ -100,9 +106,10 @@ function resetTimer() {
     stopTimer();
     secondsRemaining = 30;
     updateTimerDisplay();
-    // Also update both displays to show 30
+    // Also update all displays to show 30
     if (timerDisplay) timerDisplay.textContent = 30;
     if (numbersTimerDisplay) numbersTimerDisplay.textContent = 30;
+    if (conundrumTimerDisplay) conundrumTimerDisplay.textContent = 30;
 }
 
 /**
@@ -116,15 +123,17 @@ function switchRound(roundType) {
     currentRound = roundType;
 
     // Update tabs
-    if (lettersTab && numbersTab) {
+    if (lettersTab && numbersTab && conundrumTab) {
         lettersTab.classList.toggle('active', roundType === 'letters');
         numbersTab.classList.toggle('active', roundType === 'numbers');
+        conundrumTab.classList.toggle('active', roundType === 'conundrum');
     }
 
     // Update sections
-    if (lettersRound && numbersRound) {
+    if (lettersRound && numbersRound && conundrumRound) {
         lettersRound.classList.toggle('active', roundType === 'letters');
         numbersRound.classList.toggle('active', roundType === 'numbers');
+        conundrumRound.classList.toggle('active', roundType === 'conundrum');
     }
 }
 
@@ -152,5 +161,11 @@ if (lettersTab) {
 if (numbersTab) {
     numbersTab.addEventListener('click', function() {
         switchRound('numbers');
+    });
+}
+
+if (conundrumTab) {
+    conundrumTab.addEventListener('click', function() {
+        switchRound('conundrum');
     });
 }
