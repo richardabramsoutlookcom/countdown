@@ -51,8 +51,9 @@ const conundrumNewRoundBtn = document.getElementById('conundrum-new-round-btn');
 let onTimerEnd = null;
 
 // Audio setup
-const countdownAudio = new Audio('audio/countdown.mp3');
+const countdownAudio = new Audio('audio/Countdown.mp3');
 countdownAudio.loop = true; // Loop in case audio is shorter than 30 seconds
+let audioStopTimeoutId = null; // Track pending audio stop
 
 // Handle audio loading errors gracefully
 countdownAudio.onerror = function() {
@@ -64,6 +65,12 @@ countdownAudio.onerror = function() {
  */
 function startTimer() {
     if (isRunning) return;
+
+    // Cancel any pending audio stop from a previous timer
+    if (audioStopTimeoutId) {
+        clearTimeout(audioStopTimeoutId);
+        audioStopTimeoutId = null;
+    }
 
     isRunning = true;
     if (startButton) {
@@ -116,9 +123,10 @@ function stopTimer() {
     }
 
     // Delay audio stop by 1 second to let the final note play
-    setTimeout(function() {
+    audioStopTimeoutId = setTimeout(function() {
         countdownAudio.pause();
         countdownAudio.currentTime = 0;
+        audioStopTimeoutId = null;
     }, 1000);
 
     isRunning = false;
