@@ -2,7 +2,7 @@
 
 ## What This Is
 
-A solo Countdown practice web game that recreates the British TV game show experience. Players compete against their own high scores through letters rounds, numbers rounds, and the final conundrum — complete with the iconic 30-second clock and TV-show aesthetic.
+A solo Countdown practice web game that recreates the British TV game show experience. Players compete against their own high scores through letters rounds, numbers rounds, and the final conundrum — complete with the iconic 30-second clock and TV-show aesthetic. Now with full 7-round game mode and persistent high scores.
 
 ## Core Value
 
@@ -12,41 +12,28 @@ Authentic Countdown gameplay that feels like the real show — the timer pressur
 
 ### Validated
 
-(None yet — ship to validate)
+- Full game consists of 3 letters rounds, 3 numbers rounds, and 1 conundrum — v1.0
+- Cumulative scoring across all rounds — v1.0
+- Persistent high scores saved between sessions (localStorage, top 5) — v1.0
+- Player selects vowels or consonants to build 9-letter selection — v1.0
+- 30-second timer with Countdown clock music — v1.0
+- Player types longest word they can form — v1.0
+- Word validated via web dictionary lookup (Free Dictionary API) — v1.0
+- Scoring: 1 point per letter, 18 points for 9-letter word — v1.0
+- Player chooses mix of large (25, 50, 75, 100) and small (1-10) numbers — v1.0
+- 6 numbers total selected with random 3-digit target — v1.0
+- Player enters their achieved number (honour system) — v1.0
+- Solution displayed after round ends (step-by-step arithmetic) — v1.0
+- Points based on closeness to target (10/7/5/0) — v1.0
+- 9-letter anagram presented (scrambled with Fisher-Yates) — v1.0
+- Buzz-in mechanic — player clicks to stop clock — v1.0
+- 10 points for correct conundrum answer — v1.0
+- TV-show aesthetic: deep blue gradient, white tiles — v1.0
+- Tab navigation between round types — v1.0
 
 ### Active
 
-**Game Structure**
-- [ ] Full game consists of 3 letters rounds, 3 numbers rounds, and 1 conundrum
-- [ ] Cumulative scoring across all rounds
-- [ ] Persistent high scores saved between sessions
-
-**Letters Round**
-- [ ] Player selects vowels or consonants to build 9-letter selection
-- [ ] Minimum 3 vowels and 4 consonants enforced
-- [ ] 30-second timer with Countdown clock music
-- [ ] Player types longest word they can form
-- [ ] Word validated via web dictionary lookup
-- [ ] Scoring: 1 point per letter, 18 points for 9-letter word
-
-**Numbers Round**
-- [ ] Player chooses mix of large (25, 50, 75, 100) and small (1-10) numbers
-- [ ] 6 numbers total selected
-- [ ] Random 3-digit target generated
-- [ ] 30-second timer with Countdown clock music
-- [ ] Player enters their achieved number (honour system)
-- [ ] Solution displayed after round ends
-- [ ] Points based on closeness to target
-
-**Conundrum**
-- [ ] 9-letter anagram presented
-- [ ] Buzz-in mechanic — player clicks when they know the answer, stopping the clock
-- [ ] Word validated via web dictionary lookup
-- [ ] 10 points for correct answer
-
-**Visual & Audio**
-- [ ] TV-show aesthetic: blue board, letter/number tiles
-- [ ] Iconic Countdown clock music during 30-second timers
+- [ ] Enforce minimum 3 vowels and 4 consonants in letter selection
 
 ### Out of Scope
 
@@ -57,25 +44,39 @@ Authentic Countdown gameplay that feels like the real show — the timer pressur
 
 ## Context
 
-Countdown is a long-running British game show (since 1982) known for its word and number puzzles. The show has a distinctive visual style with blue backgrounds and white letter tiles. The 30-second "clock" music is iconic and creates the time pressure that makes the game engaging.
+Shipped v1.0 MVP with 2,734 lines of HTML/CSS/JavaScript.
+Tech stack: Vanilla HTML/CSS/JS, Free Dictionary API (dictionaryapi.dev).
+All three round types fully playable with full game mode integration.
+High scores persist via localStorage (top 5 scores).
 
-Dictionary validation needs to allow British spellings and exclude proper nouns, hyphenated words, and words with apostrophes — matching show rules.
+**User setup:** Add `audio/countdown.mp3` for the iconic clock music (timer works without it).
 
 ## Constraints
 
 - **Platform**: Web browser (HTML/CSS/JavaScript)
-- **Dictionary**: Need reliable web-based dictionary API for word validation
-- **Audio**: Need Countdown clock music (30-second track)
+- **Dictionary**: Free Dictionary API (dictionaryapi.dev) — no auth required
+- **Audio**: User-supplied countdown.mp3 for clock music
 - **Storage**: Browser localStorage for high score persistence
 
 ## Key Decisions
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Solo-only | Starting simple, can add multiplayer later | — Pending |
-| Honour system for numbers | Verifying arithmetic is complex; show solution instead | — Pending |
-| Web lookup for words | Need authoritative dictionary; local wordlist too limiting | — Pending |
-| Local storage for scores | No backend needed for MVP | — Pending |
+| Solo-only | Starting simple, can add multiplayer later | Good |
+| Honour system for numbers | Verifying arithmetic is complex; show solution instead | Good |
+| Web lookup for words | Need authoritative dictionary; local wordlist too limiting | Good |
+| Local storage for scores | No backend needed for MVP | Good |
+| Deep blue gradient background | Authentic TV-show aesthetic | Good |
+| Audio loops if < 30s | Handle variable-length audio files | Good |
+| Graceful audio degradation | Timer works without music file | Good |
+| Free Dictionary API | Free, no auth required, works well | Good |
+| TV-show weighted letters | Authentic letter distributions (E most common) | Good |
+| 9-letter bonus (18 pts) | Match Countdown scoring rules | Good |
+| Tab navigation | Easy switching between round types | Good |
+| Recursive solver with early exit | Finds exact or closest solution efficiently | Good |
+| Fisher-Yates shuffle | Fair letter randomization for conundrum | Good |
+| 7-round sequence | Match TV show format (3L, 3N, 1C) | Good |
+| Callback pattern for rounds | Clean round-to-round communication | Good |
 
 ---
-*Last updated: 2026-01-16 after initialization*
+*Last updated: 2026-01-16 after v1.0 milestone*
