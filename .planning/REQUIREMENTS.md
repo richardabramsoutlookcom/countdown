@@ -1,0 +1,79 @@
+# Requirements: Countdown
+
+**Defined:** 2026-01-16
+**Core Value:** Authentic Countdown gameplay that feels like the real show — the timer pressure, the visual style, the satisfaction of beating your best.
+
+## v1 Requirements
+
+Requirements for initial release. Each maps to roadmap phases.
+
+### Game Structure
+
+- [ ] **GAME-01**: Player plays full game with 3 letters rounds, 3 numbers rounds, and 1 conundrum
+- [ ] **GAME-02**: Score accumulates across all rounds
+- [ ] **GAME-03**: High scores persist between sessions via localStorage
+
+### Letters Round
+
+- [ ] **LETR-01**: Player selects vowels or consonants to build 9-letter selection
+- [ ] **LETR-02**: 30-second timer plays with Countdown clock music
+- [ ] **LETR-03**: Player types longest word they can form from the letters
+- [ ] **LETR-04**: Word validated via web dictionary API
+- [ ] **LETR-05**: Scoring: 1 point per letter, 18 points for 9-letter word
+
+### Numbers Round
+
+- [ ] **NUMB-01**: Player chooses mix of large (25, 50, 75, 100) and small (1-10) numbers
+- [ ] **NUMB-02**: 6 numbers selected with random 3-digit target generated
+- [ ] **NUMB-03**: 30-second timer plays with Countdown clock music
+- [ ] **NUMB-04**: Player enters their achieved number (honour system)
+- [ ] **NUMB-05**: Solution displayed after round ends
+- [ ] **NUMB-06**: Points awarded based on closeness to target
+
+### Conundrum
+
+- [ ] **CNDM-01**: 9-letter anagram presented to player
+- [ ] **CNDM-02**: Buzz-in mechanic — clicking stops the clock
+- [ ] **CNDM-03**: Answer validated via dictionary lookup
+- [ ] **CNDM-04**: 10 points awarded for correct answer
+
+### Presentation
+
+- [ ] **PRES-01**: TV-show aesthetic with blue board and letter/number tiles
+- [ ] **PRES-02**: Countdown clock music plays during 30-second timers
+
+## v2 Requirements
+
+Deferred to future release. Tracked but not in current roadmap.
+
+### Letters Round
+
+- **LETR-V2-01**: Enforce minimum 3 vowels and 4 consonants in selection
+
+## Out of Scope
+
+Explicitly excluded. Documented to prevent scope creep.
+
+| Feature | Reason |
+|---------|--------|
+| Multiplayer | Solo practice only |
+| Mobile app | Web browser only for now |
+| American spellings | British English only, like the show |
+| User accounts/login | High scores stored locally |
+
+## Traceability
+
+Which phases cover which requirements. Updated by create-roadmap.
+
+| Requirement | Phase | Status |
+|-------------|-------|--------|
+| — | — | — |
+
+**Coverage:**
+- v1 requirements: 18 total
+- Mapped to phases: 0
+- Unmapped: 18 ⚠️
+
+---
+*Requirements defined: 2026-01-16*
+*Last updated: 2026-01-16 after initial definition*
