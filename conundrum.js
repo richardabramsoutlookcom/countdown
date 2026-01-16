@@ -73,8 +73,10 @@ function scrambleWord(word) {
  * Display scrambled letters on the tiles
  */
 function displayConundrum() {
+    // Query tiles fresh each time to ensure we have them
+    const tiles = document.querySelectorAll('.conundrum-tile');
     const letters = scrambledWord.split('');
-    conundrumTiles.forEach(function(tile, index) {
+    tiles.forEach(function(tile, index) {
         if (index < letters.length) {
             tile.textContent = letters[index];
             tile.classList.add('filled');
