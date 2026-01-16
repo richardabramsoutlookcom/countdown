@@ -39,6 +39,7 @@ let selectedLetters = [];
 const MAX_LETTERS = 9;
 let roundComplete = false;
 let submittedWord = null;
+let currentRoundScore = 0;
 
 // DOM elements
 const vowelButton = document.getElementById('vowel-btn');
@@ -160,6 +161,7 @@ function resetRound() {
     // Reset round state
     roundComplete = false;
     submittedWord = null;
+    currentRoundScore = 0;
 
     // Reset timer
     if (typeof resetTimer === 'function') {
@@ -299,14 +301,39 @@ function handleTimerEnd() {
 }
 
 /**
- * Display final score for the round (stub - implemented in Task 3)
+ * Calculate score for a word
+ * 9-letter words get 18 points (bonus)
+ * All other words get 1 point per letter
+ */
+function calculateScore(word) {
+    if (!word) return 0;
+    if (word.length === 9) {
+        return 18; // Bonus for using all letters
+    }
+    return word.length; // 1 point per letter
+}
+
+/**
+ * Display final score for the round
  */
 function displayFinalScore(word) {
+    roundComplete = true;
+
     if (word) {
-        resultDisplay.textContent = `Final: ${word}`;
-        resultDisplay.className = 'result-display success';
+        currentRoundScore = calculateScore(word);
+
+        if (word.length === 9) {
+            // Special 9-letter word celebration
+            resultDisplay.innerHTML = `NINE-LETTER WORD!<br>${word} = 18 points!`;
+            resultDisplay.className = 'result-display bonus';
+        } else {
+            // Regular scoring
+            resultDisplay.textContent = `${word} = ${word.length} letters = ${currentRoundScore} points`;
+            resultDisplay.className = 'result-display success';
+        }
     } else {
-        resultDisplay.textContent = 'No valid word submitted';
+        currentRoundScore = 0;
+        resultDisplay.textContent = 'No valid word - 0 points';
         resultDisplay.className = 'result-display error';
     }
 }
