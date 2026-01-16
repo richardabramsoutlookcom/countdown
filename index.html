@@ -10,6 +10,11 @@
     <div class="game-container">
         <header class="game-header">
             <h1 class="game-title">COUNTDOWN</h1>
+            <div class="game-mode-controls">
+                <button id="start-game-btn" type="button">Start Full Game</button>
+                <span id="current-round-indicator"></span>
+                <span id="game-score">Score: 0</span>
+            </div>
         </header>
 
         <nav class="round-tabs">
@@ -124,6 +129,20 @@
                 </div>
             </section>
         </main>
+
+        <div id="high-scores-panel">
+            <h3>High Scores</h3>
+            <ol id="high-scores-list"></ol>
+        </div>
+
+        <div id="game-complete-overlay">
+            <div class="overlay-content">
+                <h2>Game Complete!</h2>
+                <p id="final-score">Final Score: 0</p>
+                <p id="high-score-message"></p>
+                <button id="play-again-btn" type="button">Play Again</button>
+            </div>
+        </div>
     </div>
 
     <script src="game.js" defer></script>
