@@ -25,13 +25,15 @@ const numberTiles = document.querySelectorAll('.number-tile');
 const targetDisplay = document.getElementById('target-display');
 const numberEntry = document.getElementById('number-entry');
 const numberInput = document.getElementById('number-input');
-const workingsInput = document.getElementById('workings-input');
 const numberSubmitButton = document.getElementById('number-submit-btn');
 const numberResultDisplay = document.getElementById('number-result-display');
 const solutionDisplay = document.getElementById('solution-display');
 
-// Store submitted workings
-let submittedWorkings = '';
+// Workings verification elements
+const workingsSection = document.getElementById('workings-section');
+const workingsInput = document.getElementById('workings-input');
+const verifyWorkingsBtn = document.getElementById('verify-workings-btn');
+const workingsResult = document.getElementById('workings-result');
 
 /**
  * Get a random number from an array and remove it
@@ -139,11 +141,7 @@ function showNumberEntry() {
     numberInput.disabled = false;
     numberSubmitButton.disabled = false;
     numberInput.value = '';
-    if (workingsInput) {
-        workingsInput.disabled = false;
-        workingsInput.value = '';
-        workingsInput.focus();
-    }
+    numberInput.focus();
 }
 
 /**
@@ -154,9 +152,41 @@ function hideNumberEntry() {
     numberInput.value = '';
     numberInput.disabled = true;
     numberSubmitButton.disabled = true;
-    if (workingsInput) {
-        workingsInput.value = '';
-        workingsInput.disabled = true;
+}
+
+/**
+ * Show the workings verification section
+ */
+function showWorkingsSection() {
+    if (workingsSection) {
+        workingsSection.classList.add('visible');
+        if (workingsInput) {
+            workingsInput.value = '';
+            workingsInput.disabled = false;
+        }
+        if (verifyWorkingsBtn) {
+            verifyWorkingsBtn.disabled = false;
+        }
+        if (workingsResult) {
+            workingsResult.textContent = '';
+            workingsResult.className = 'workings-result';
+        }
+    }
+}
+
+/**
+ * Hide the workings verification section
+ */
+function hideWorkingsSection() {
+    if (workingsSection) {
+        workingsSection.classList.remove('visible');
+        if (workingsInput) {
+            workingsInput.value = '';
+        }
+        if (workingsResult) {
+            workingsResult.textContent = '';
+            workingsResult.className = 'workings-result';
+        }
     }
 }
 
@@ -183,6 +213,7 @@ function resetNumbersRound() {
 
     // Hide number entry and results
     hideNumberEntry();
+    hideWorkingsSection();
     numberResultDisplay.textContent = '';
     numberResultDisplay.className = 'result-display';
     solutionDisplay.textContent = '';
@@ -191,7 +222,6 @@ function resetNumbersRound() {
     // Reset round state
     numbersRoundComplete = false;
     submittedNumber = null;
-    submittedWorkings = '';
     numbersCurrentScore = 0;
     currentSolution = null;
 
@@ -401,7 +431,6 @@ function submitNumber() {
     }
 
     submittedNumber = value;
-    submittedWorkings = workingsInput ? workingsInput.value : '';
 
     // Stop the timer when number is submitted
     if (typeof stopTimer === 'function') {
@@ -411,12 +440,35 @@ function submitNumber() {
     // Disable input
     numberInput.disabled = true;
     numberSubmitButton.disabled = true;
-    if (workingsInput) {
-        workingsInput.disabled = true;
-    }
 
     // Show final score immediately
     displayNumberFinalScore();
+}
+
+/**
+ * Verify the workings entered by the player
+ */
+function verifyWorkings() {
+    if (!workingsInput || !submittedNumber) return;
+
+    const workings = workingsInput.value;
+    const validation = validateWorkings(workings, selectedNumbers, submittedNumber);
+
+    if (workingsResult) {
+        if (validation.error) {
+            workingsResult.textContent = '✗ ' + validation.error;
+            workingsResult.className = 'workings-result error';
+        } else if (validation.valid) {
+            workingsResult.textContent = '✓ Workings verified! Your answer is correct.';
+            workingsResult.className = 'workings-result success';
+            // Disable further editing
+            if (workingsInput) workingsInput.disabled = true;
+            if (verifyWorkingsBtn) verifyWorkingsBtn.disabled = true;
+        } else {
+            workingsResult.textContent = '✗ Could not verify workings';
+            workingsResult.className = 'workings-result error';
+        }
+    }
 }
 
 /**
@@ -457,9 +509,6 @@ function handleNumbersTimerEnd() {
     // Disable input
     numberInput.disabled = true;
     numberSubmitButton.disabled = true;
-    if (workingsInput) {
-        workingsInput.disabled = true;
-    }
 
     // If no number submitted, try to use current input
     if (submittedNumber === null && numberInput.value.trim()) {
@@ -467,11 +516,6 @@ function handleNumbersTimerEnd() {
         if (!isNaN(value) && value >= 0) {
             submittedNumber = value;
         }
-    }
-
-    // Capture workings if not already captured
-    if (!submittedWorkings && workingsInput) {
-        submittedWorkings = workingsInput.value;
     }
 
     // Calculate and display final score
@@ -484,44 +528,26 @@ function handleNumbersTimerEnd() {
 function displayNumberFinalScore() {
     numbersRoundComplete = true;
 
-    // Validate workings if provided
-    let workingsValid = false;
-    let workingsError = null;
-    if (submittedWorkings && submittedNumber !== null) {
-        const validation = validateWorkings(submittedWorkings, selectedNumbers, submittedNumber);
-        workingsValid = validation.valid && !validation.error;
-        workingsError = validation.error;
-    }
-
     // Calculate score
     numbersCurrentScore = calculateNumberScore(submittedNumber, numbersTarget);
 
     // Show player's score
     if (submittedNumber !== null) {
         const distance = Math.abs(submittedNumber - numbersTarget);
-        let resultText = '';
 
         if (distance === 0) {
-            resultText = `${submittedNumber} = Exact! 10 points!`;
+            numberResultDisplay.textContent = `${submittedNumber} = Exact! 10 points!`;
             numberResultDisplay.className = 'result-display bonus';
         } else if (numbersCurrentScore > 0) {
-            resultText = `${submittedNumber} (${distance} away) = ${numbersCurrentScore} points`;
+            numberResultDisplay.textContent = `${submittedNumber} (${distance} away) = ${numbersCurrentScore} points`;
             numberResultDisplay.className = 'result-display success';
         } else {
-            resultText = `${submittedNumber} (${distance} away) = 0 points`;
+            numberResultDisplay.textContent = `${submittedNumber} (${distance} away) = 0 points`;
             numberResultDisplay.className = 'result-display error';
         }
 
-        // Add workings validation feedback
-        if (submittedWorkings) {
-            if (workingsError) {
-                resultText += `\n⚠️ ${workingsError}`;
-            } else if (workingsValid) {
-                resultText += '\n✓ Workings verified';
-            }
-        }
-
-        numberResultDisplay.textContent = resultText;
+        // Show workings verification section
+        showWorkingsSection();
     } else {
         numberResultDisplay.textContent = 'No number entered - 0 points';
         numberResultDisplay.className = 'result-display error';
@@ -587,6 +613,11 @@ if (numberInput) {
             submitNumber();
         }
     });
+}
+
+// Verify workings button
+if (verifyWorkingsBtn) {
+    verifyWorkingsBtn.addEventListener('click', verifyWorkings);
 }
 
 // Initialize

@@ -430,7 +430,29 @@ body {
     display: flex;
 }
 
-/* Workings textarea */
+/* Workings section - shown after timer ends */
+.workings-section {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1rem;
+    padding: 1rem;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.workings-section.visible {
+    display: flex;
+}
+
+.workings-prompt {
+    color: #ffffff;
+    font-size: 1.1rem;
+    margin: 0;
+}
+
 #workings-input {
     font-size: 1.1rem;
     font-family: monospace;
@@ -454,11 +476,42 @@ body {
     cursor: not-allowed;
 }
 
-/* Submit row for number input and button */
-.number-submit-row {
-    display: flex;
-    gap: 1rem;
-    align-items: center;
+#verify-workings-btn {
+    font-size: 1.1rem;
+    font-weight: bold;
+    padding: 0.5rem 1.5rem;
+    background-color: #3498db;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+#verify-workings-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.25);
+}
+
+#verify-workings-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.workings-result {
+    font-size: 1.2rem;
+    font-weight: bold;
+    min-height: 1.5rem;
+}
+
+.workings-result.success {
+    color: #2ecc71;
+}
+
+.workings-result.error {
+    color: #e74c3c;
 }
 
 #number-input {
