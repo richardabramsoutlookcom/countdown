@@ -311,11 +311,17 @@ function submitNumber() {
 
     submittedNumber = value;
 
+    // Stop the timer when number is submitted
+    if (typeof stopTimer === 'function') {
+        stopTimer();
+    }
+
     // Disable input
     numberInput.disabled = true;
     numberSubmitButton.disabled = true;
 
-    showNumberResult(value, 'Number submitted!', true);
+    // Show final score immediately
+    displayNumberFinalScore();
 }
 
 /**

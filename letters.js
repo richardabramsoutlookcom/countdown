@@ -251,8 +251,12 @@ async function submitWord() {
 
     if (result.valid) {
         submittedWord = word;
-        // Don't show final score yet - wait for timer or explicit completion
-        showResult(word.length, word, 'Word accepted!', true);
+        // Stop the timer when word is accepted
+        if (typeof stopTimer === 'function') {
+            stopTimer();
+        }
+        // Show final score immediately
+        displayFinalScore(word);
     } else {
         showResult(0, word, result.reason, false);
         // Re-enable input so player can try again

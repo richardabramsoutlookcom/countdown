@@ -32,9 +32,6 @@ All decisions logged in PROJECT.md Key Decisions table with outcomes.
 
 ### Pending Todos
 
-See `.planning/todos/pending/` for full details (4 total):
-- Stop timer on answer submit (bug)
-- Fix conundrum to show jumbled 9-letter word (bug)
 - Add countdown.mp3 audio file to audio/ folder
 - Consider enforcing minimum 3 vowels / 4 consonants (v2)
 

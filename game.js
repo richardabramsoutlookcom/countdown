@@ -192,6 +192,10 @@ if (numbersTab) {
 if (conundrumTab) {
     conundrumTab.addEventListener('click', function() {
         switchRound('conundrum');
+        // Auto-initialize conundrum when tab is clicked
+        if (typeof initConundrum === 'function') {
+            initConundrum();
+        }
     });
 }
 
