@@ -39,8 +39,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Presentation
 
-- [ ] **PRES-01**: TV-show aesthetic with blue board and letter/number tiles
-- [ ] **PRES-02**: Countdown clock music plays during 30-second timers
+- [x] **PRES-01**: TV-show aesthetic with blue board and letter/number tiles
+- [x] **PRES-02**: Countdown clock music plays during 30-second timers
 
 ## v2 Requirements
 
@@ -67,8 +67,8 @@ Which phases cover which requirements. Updated by create-roadmap.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| PRES-01 | Phase 1 | Pending |
-| PRES-02 | Phase 1 | Pending |
+| PRES-01 | Phase 1 | Complete |
+| PRES-02 | Phase 1 | Complete |
 | LETR-01 | Phase 2 | Pending |
 | LETR-02 | Phase 2 | Pending |
 | LETR-03 | Phase 2 | Pending |
@@ -95,4 +95,4 @@ Which phases cover which requirements. Updated by create-roadmap.
 
 ---
 *Requirements defined: 2026-01-16*
-*Last updated: 2026-01-16 after roadmap creation*
+*Last updated: 2026-01-16 after Phase 1 completion*
