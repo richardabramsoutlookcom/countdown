@@ -37,6 +37,8 @@ const CONSONANTS = [
 // Game state
 let selectedLetters = [];
 const MAX_LETTERS = 9;
+let roundComplete = false;
+let submittedWord = null;
 
 // DOM elements
 const vowelButton = document.getElementById('vowel-btn');
@@ -155,9 +157,157 @@ function resetRound() {
     resultDisplay.textContent = '';
     resultDisplay.className = 'result-display';
 
+    // Reset round state
+    roundComplete = false;
+    submittedWord = null;
+
     // Reset timer
     if (typeof resetTimer === 'function') {
         resetTimer();
+    }
+}
+
+/**
+ * Check if a word can be made from the selected letters
+ * Each letter can only be used once per occurrence in selectedLetters
+ */
+function checkLettersAvailable(word) {
+    const available = [...selectedLetters]; // Copy the array
+    const wordLetters = word.toUpperCase().split('');
+
+    for (const letter of wordLetters) {
+        const index = available.indexOf(letter);
+        if (index === -1) {
+            return false; // Letter not available
+        }
+        available.splice(index, 1); // Remove used letter
+    }
+    return true;
+}
+
+/**
+ * Validate a word against the dictionary API
+ * Returns: { valid: boolean, reason: string }
+ */
+async function validateWord(word) {
+    // Check if word uses only available letters
+    if (!checkLettersAvailable(word)) {
+        return { valid: false, reason: 'Letters not available' };
+    }
+
+    // Check word against Free Dictionary API
+    try {
+        const response = await fetch(
+            `https://api.dictionaryapi.dev/api/v2/entries/en/${word.toLowerCase()}`
+        );
+
+        if (response.ok) {
+            return { valid: true, reason: 'Valid word' };
+        } else if (response.status === 404) {
+            return { valid: false, reason: 'Not in dictionary' };
+        } else {
+            return { valid: false, reason: 'Dictionary unavailable' };
+        }
+    } catch (error) {
+        console.error('Dictionary API error:', error);
+        return { valid: false, reason: 'Network error' };
+    }
+}
+
+/**
+ * Submit the entered word for validation
+ */
+async function submitWord() {
+    if (roundComplete) return;
+
+    const word = wordInput.value.trim().toUpperCase();
+
+    // Don't allow empty submissions
+    if (!word) {
+        showResult(0, '', 'Enter a word first', false);
+        return;
+    }
+
+    // Disable input during validation
+    wordInput.disabled = true;
+    submitButton.disabled = true;
+    resultDisplay.textContent = 'Checking...';
+    resultDisplay.className = 'result-display';
+
+    // Validate the word
+    const result = await validateWord(word);
+
+    if (result.valid) {
+        submittedWord = word;
+        // Don't show final score yet - wait for timer or explicit completion
+        showResult(word.length, word, 'Word accepted!', true);
+    } else {
+        showResult(0, word, result.reason, false);
+        // Re-enable input so player can try again
+        wordInput.disabled = false;
+        submitButton.disabled = false;
+        wordInput.value = '';
+        wordInput.focus();
+    }
+}
+
+/**
+ * Show validation result (not final score yet)
+ */
+function showResult(points, word, message, success) {
+    if (success) {
+        resultDisplay.textContent = `${word}: ${message}`;
+        resultDisplay.className = 'result-display success';
+    } else {
+        resultDisplay.textContent = message;
+        resultDisplay.className = 'result-display error';
+    }
+}
+
+/**
+ * Handle timer end - finalize the round
+ */
+function handleTimerEnd() {
+    if (roundComplete) return;
+    roundComplete = true;
+
+    // Disable input
+    wordInput.disabled = true;
+    submitButton.disabled = true;
+
+    // If no word submitted, auto-submit current input
+    if (!submittedWord && wordInput.value.trim()) {
+        // Try to validate current word but don't wait (timer ended)
+        const word = wordInput.value.trim().toUpperCase();
+        if (checkLettersAvailable(word)) {
+            // Will show as pending - user can start new round
+            resultDisplay.textContent = `Time's up! "${word}" - checking...`;
+            validateWord(word).then(function(result) {
+                if (result.valid) {
+                    submittedWord = word;
+                    displayFinalScore(word);
+                } else {
+                    displayFinalScore(null);
+                }
+            });
+            return;
+        }
+    }
+
+    // Display final score
+    displayFinalScore(submittedWord);
+}
+
+/**
+ * Display final score for the round (stub - implemented in Task 3)
+ */
+function displayFinalScore(word) {
+    if (word) {
+        resultDisplay.textContent = `Final: ${word}`;
+        resultDisplay.className = 'result-display success';
+    } else {
+        resultDisplay.textContent = 'No valid word submitted';
+        resultDisplay.className = 'result-display error';
     }
 }
 
@@ -165,6 +315,20 @@ function resetRound() {
 vowelButton.addEventListener('click', selectVowel);
 consonantButton.addEventListener('click', selectConsonant);
 newRoundButton.addEventListener('click', resetRound);
+submitButton.addEventListener('click', submitWord);
+
+// Allow Enter key to submit
+wordInput.addEventListener('keydown', function(event) {
+    if (event.key === 'Enter') {
+        event.preventDefault();
+        submitWord();
+    }
+});
+
+// Set up timer end callback
+if (typeof onTimerEnd !== 'undefined') {
+    onTimerEnd = handleTimerEnd;
+}
 
 // Initialize
 resetRound();
