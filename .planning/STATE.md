@@ -5,33 +5,34 @@
 See: .planning/PROJECT.md (updated 2026-01-16)
 
 **Core value:** Authentic Countdown gameplay that feels like the real show — the timer pressure, the visual style, the satisfaction of beating your best.
-**Current focus:** Phase 2 — Letters Round
+**Current focus:** Phase 2 — Letters Round (complete)
 
 ## Current Position
 
 Phase: 2 of 4 (Letters Round)
-Plan: Not started
-Status: Ready to plan
-Last activity: 2026-01-16 — Phase 1 verified complete
+Plan: 1 of 1 complete
+Status: Phase complete
+Last activity: 2026-01-16 — Completed 02-01-PLAN.md
 
-Progress: ██░░░░░░░░ 25%
+Progress: █████░░░░░ 50%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 1
-- Average duration: 1 min
-- Total execution time: 1 min
+- Total plans completed: 2
+- Average duration: 2.5 min
+- Total execution time: 5 min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 1. Foundation | 1/1 | 1 min | 1 min |
+| 2. Letters Round | 1/1 | 4 min | 4 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (1 min)
-- Trend: First plan complete
+- Last 5 plans: 01-01 (1 min), 02-01 (4 min)
+- Trend: Stable execution
 
 ## Accumulated Context
 
@@ -45,6 +46,9 @@ Recent decisions affecting current work:
 | Deep blue gradient background | 01-01 | Authentic TV-show aesthetic |
 | Audio loops if < 30s | 01-01 | Handle variable-length audio files |
 | Graceful audio degradation | 01-01 | Timer works without music file |
+| Free Dictionary API for validation | 02-01 | Free, no auth required |
+| TV-show weighted letters | 02-01 | Authentic Countdown experience |
+| 9-letter bonus (18 pts) | 02-01 | Match Countdown scoring rules |
 
 ### Pending Todos
 
@@ -56,6 +60,6 @@ None.
 
 ## Session Continuity
 
-Last session: 2026-01-16
-Stopped at: Phase 1 complete, ready to plan Phase 2
+Last session: 2026-01-16 19:31 UTC
+Stopped at: Completed 02-01-PLAN.md (Letters Round)
 Resume file: None
