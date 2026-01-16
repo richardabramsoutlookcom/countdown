@@ -115,8 +115,11 @@ function stopTimer() {
         timerIntervalId = null;
     }
 
-    countdownAudio.pause();
-    countdownAudio.currentTime = 0;
+    // Delay audio stop by 1 second to let the final note play
+    setTimeout(function() {
+        countdownAudio.pause();
+        countdownAudio.currentTime = 0;
+    }, 1000);
 
     isRunning = false;
     if (startButton) {
